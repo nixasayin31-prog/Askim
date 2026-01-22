@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisa'nın Mavi Dünyası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Lora:italic,wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sea-gradient"></div>
+
+    <nav>
+        <a onclick="showPage('home')">Giriş</a>
+        <a onclick="showPage('mektup')">Mektup</a>
+        <a onclick="showPage('nedenler')">Neden?</a>
+        <a onclick="showPage('anket')">Not Bırak</a>
+        <a onclick="showPage('oyun')">Mini Oyun</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="hero-content">
+            <p class="pre-title">OKYANUSUMUN İNCİSİNE</p>
+            <h1>Nisa</h1>
+            <p class="hero-motto">"Seninle hayat, gökyüzünün en güzel mavisi..."</p>
+        </div>
+    </div>
+
+    <div id="mektup" class="page">
+        <div class="content-card">
+            <h2>Sonsuz Bir Mektup</h2>
+            <div class="text-area">
+                <p>Canım Nisa, bu satırları yazarken her bir kelimenin senin ruhundaki o eşsiz maviye dokunmasını diliyorum. Hayatıma girdiğin o günden beri, her şeyin rengi değişti. Eskiden sıradan gelen gökyüzü, şimdi senin gözlerindeki o derinliği hatırlatıyor bana. Bir insan nasıl olur da hiçbir şey yapmadan sadece varlığıyla bir başkasının dünyasını bu kadar güzelleştirebilir? Sen bunu her saniye, her nefesinde yapıyorsun.</p>
+                <p>Maviye olan sevgin aslında senin ruhunun bir yansımasıymış, bunu seni tanıdıkça çok daha iyi anladım. Sen; denizin o dingin, huzur veren ama bir o kadar da derin ve keşfedilmeyi bekleyen gizemisin. Seninle geçirdiğimiz en sıradan an bile, hafızamda dünyanın en değerli sanat eseri gibi asılı duruyor. Bir kahveyi içişin, bir şeye odaklandığında kaşlarını hafifçe çatışın, ansızın gelen o eşsiz gülüşün... Hepsi ama hepsi kalbimin ritmini değiştiren birer mucize.</p>
+                <p>Bazen hayat çok hızlı akıyor, dünya çok gürültülü bir yer haline geliyor. Ama senin yanına geldiğimde, sanki tüm dünya sessize alınıyor ve sadece senin huzur veren nefesin duyuluyor. Sen benim sığınağımsın Nisa. En yorgun olduğumda başımı omzuna yaslayabildiğim, en mutlu olduğumda sevincimi ilk sana koşarak anlatmak istediğim tek kişisin.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="nedenler" class="page">
+        <div class="content-card">
+            <h2>Neden Sen?</h2>
+            <div class="text-area">
+                <p>Bu sorunun cevabı o kadar uzun ki, bir okyanusun damlalarını saymak kadar imkansız. Çünkü seni sevmemin tek bir nedeni yok; seni sevmemin binlerce küçük, milyonlarca büyük sebebi var. Sen, bu dünyada karşılaştığım en saf, en gerçek ve en duru insansın. İnsanların maskelerle gezdiği bu dünyada, senin o şeffaf ve parlayan kalbin bana her zaman doğru yolu gösteren bir kutup yıldızı oldu.</p>
+                <p>Neden sen? Çünkü seninleyken kendimi tamamlanmış hissediyorum. Sanki ruhumun kayıp parçasıydın da, seni bulduğumda her şey yerli yerine oturdu. Senin adaletli duruşun, sevdiklerine olan bağlılığın ve en küçük canlıya bile merhametle bakan o güzel gözlerin... İşte bunlar seni Nisa yapan, beni sana tutsak eden detaylar.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="anket" class="page">
+        <div class="content-card">
+            <h2>Senin Notun</h2>
+            <div class="survey-box">
+                <label>Beni tek bir kelimeyle anlatır mısın?</label>
+                <input type="text" id="word" placeholder="Senin için ben kimim?">
+                <button class="survey-btn" onclick="submitSurvey()">Bana Gönder ❤️</button>
+            </div>
+            <div id="thankYou" class="thank-you-msg">Teşekkür ederim sevgilim!</div>
+        </div>
+    </div>
+
+    <div id="oyun" class="page">
+        <div class="content-card" style="text-align: center;">
+            <h2>Mavi Kalp Avcısı</h2>
+            <p style="margin-bottom: 15px;">5 kalp kaçırırsan oyun biter!</p>
+            <div id="game-container">
+                <div id="game-info">
+                    <div id="score">Puan: 0</div>
+                    <div id="lives">Can: ❤️❤️❤️❤️❤️</div>
+                </div>
+                <div id="basket">☁️</div>
+                <div id="game-over-overlay">
+                    <h3 style="font-size: 2rem; color: white;">Oyun Bitti!</h3>
+                    <p id="final-score" style="color: white; margin: 15px 0;"></p>
+                    <button class="survey-btn" onclick="startGame()" style="width: auto; padding: 10px 30px;">Tekrar Dene</button>
+                </div>
+            </div>
+            <button id="start-btn" class="survey-btn" onclick="startGame()">Oyunu Başlat</button>
+            <p id="game-message"></p>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+        function submitSurvey() {
+            document.querySelector('.survey-box').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+        }
+    </script>
+    <script src="game.js"></script>
+</body>
+</html>

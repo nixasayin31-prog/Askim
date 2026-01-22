@@ -1,0 +1,218 @@
+/* --- TEMEL AYARLAR VE RENK PALETİ --- */
+:root {
+    --midnight: #001f3f;
+    --ocean: #0074D9;
+    --ice: #7FDBFF;
+    --pearl: #F0F4F8;
+    --sky: #00BFFF;
+    --deep-blue: #001321;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    touch-action: manipulation; /* Mobil dokunmatik iyileştirmesi */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--midnight);
+    color: var(--midnight);
+    overflow-x: hidden;
+}
+
+/* --- AKIŞKAN ARKA PLAN --- */
+.sea-gradient {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(135deg, var(--deep-blue), var(--midnight), var(--ocean), var(--sky));
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    z-index: -2;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- MODERN NAVİGASYON (MOBİL UYUMLU) --- */
+nav {
+    position: fixed; 
+    top: 15px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 95%; 
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px; 
+    z-index: 1000;
+    border-radius: 50px; 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex; 
+    justify-content: space-around;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: white; 
+    text-decoration: none; 
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--ice);
+    text-shadow: 0 0 8px var(--ice);
+}
+
+/* --- SAYFA YAPISI --- */
+.page {
+    display: none; 
+    min-height: 100vh; 
+    width: 100%;
+    padding: 100px 20px 60px; 
+    flex-direction: column; 
+    align-items: center;
+}
+
+.active { 
+    display: flex; 
+    animation: fadeIn 0.8s ease-out; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* --- İÇERİK KARTLARI (CAM EFEKTİ) --- */
+.content-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px; 
+    border-radius: 35px;
+    max-width: 850px; 
+    width: 100%;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    line-height: 1.8;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; color: white; text-shadow: 0 0 20px var(--ice); }
+h2 { font-family: 'Lora', serif; font-size: 2.5rem; margin-bottom: 25px; text-align: center; color: var(--midnight); }
+
+.text-area p { margin-bottom: 20px; font-size: 1.1rem; text-align: justify; color: #1a2a3a; }
+
+/* --- ANA SAYFA ÖZEL --- */
+#home { text-align: center; justify-content: center; }
+.pre-title { color: white; letter-spacing: 8px; font-size: 0.9rem; margin-bottom: 10px; opacity: 0.8; }
+.hero-motto { color: white; font-style: italic; font-size: 1.4rem; margin-top: 15px; }
+
+/* --- MINI GAME GRAFİKLERİ --- */
+#game-container {
+    width: 100%; 
+    height: 420px; 
+    background: linear-gradient(to bottom, rgba(0, 31, 63, 0.7), rgba(0, 116, 217, 0.4));
+    border-radius: 25px; 
+    position: relative; 
+    overflow: hidden;
+    margin: 20px 0; 
+    display: none; 
+    border: 2px solid var(--ice);
+}
+
+#game-info {
+    position: absolute; 
+    top: 15px; 
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 0 20px;
+    color: white; 
+    font-weight: bold; 
+    z-index: 10;
+}
+
+#basket {
+    position: absolute; 
+    bottom: 20px; 
+    font-size: 45px; 
+    z-index: 5;
+    filter: drop-shadow(0 0 10px var(--ice));
+    pointer-events: none; /* Mouse'un üzerine gelmesini engeller, hareketi bozmaz */
+}
+
+.falling-item {
+    position: absolute; 
+    font-size: 30px; 
+    z-index: 4;
+    filter: drop-shadow(0 0 5px white);
+}
+
+#game-over-overlay {
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0, 19, 33, 0.95); 
+    display: none;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 20; 
+    padding: 30px;
+    text-align: center;
+}
+
+#game-message-overlay { color: var(--ice); font-size: 1.2rem; margin-bottom: 20px; }
+
+/* --- FORMLAR VE BUTONLAR --- */
+.survey-box input {
+    width: 100%; 
+    padding: 15px; 
+    margin: 15px 0; 
+    border-radius: 12px; 
+    border: 1px solid #ddd;
+    font-family: inherit;
+}
+
+.survey-btn {
+    background: linear-gradient(45deg, var(--ocean), var(--sky));
+    color: white; 
+    border: none; 
+    padding: 15px 35px; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-weight: 700;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.survey-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(127, 219, 255, 0.5);
+}
+
+.thank-you-msg { display: none; color: var(--ocean); font-weight: bold; font-size: 1.2rem; margin-top: 20px; }
+
+/* --- MOBİL UYUMLULUK --- */
+@media (max-width: 768px) {
+    h1 { font-size: 3.5rem; }
+    h2 { font-size: 1.8rem; }
+    .content-card { padding: 25px; border-radius: 25px; }
+    nav a { font-size: 0.6rem; letter-spacing: 0.5px; }
+    #game-container { height: 350px; }
+}
