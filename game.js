@@ -1,18 +1,18 @@
+// game.js
 let score = 0;
 let lives = 5;
 let gameActive = false;
 let gameSpeed = 3.5;
 
-// Kalp kaçtığında çıkacak hoş sözler
+// Nisa için her can gittiğinde çıkacak mesajlar
 const missMessages = [
     "Olsun sevgilim, bir kalp kaçtı ama benim kalbim hala sende. 💙",
     "Üzülme Nisa'm, senin gülüşün yeter. ❄️",
     "Gökten düşen hiçbir şey senin kadar parlak değil... ✨",
-    "Canın sağ olsun inci tanem, biz toplamaya devam edelim. 🌊",
+    "Canın sağ olsun inci tanem, toplamaya devam! 🌊",
     "Her düşen kalp, sana olan sevgimin bir damlası olsun. 💎"
 ];
 
-// Oyun bittiğinde çıkacak final mesajı
 const finalMessage = "Tüm kalpler toplansa da senin bir tek gülüşün etmez Nisa. Seni çok seviyorum! ❤️";
 
 function startGame() {
@@ -33,17 +33,46 @@ function updateUI() {
     document.getElementById('lives').innerText = "Can: " + "❤️".repeat(lives);
 }
 
+// --- MOBİL VE MASAÜSTÜ KONTROLLERİ ---
+const container = document.getElementById('game-container');
+const basket = document.getElementById('basket');
+
+// Ortak Hareket Fonksiyonu
+function moveHandler(clientX) {
+    if (!gameActive) return;
+    const rect = container.getBoundingClientRect();
+    
+    // Sepetin merkezini parmağın/mouse'un olduğu yere getir
+    let x = clientX - rect.left - (basket.offsetWidth / 2);
+
+    // Sınırları koru (Dışarı çıkmasın)
+    if (x < 0) x = 0;
+    if (x > rect.width - basket.offsetWidth) x = rect.width - basket.offsetWidth;
+    
+    basket.style.left = x + 'px';
+}
+
+// Fare Hareketi
+container.addEventListener('mousemove', (e) => {
+    moveHandler(e.clientX);
+});
+
+// Dokunmatik (Mobil) Hareket
+container.addEventListener('touchmove', (e) => {
+    // Sayfanın aşağı kaymasını engelle (Oyun oynarken sayfa oynamasın)
+    if (e.cancelable) e.preventDefault(); 
+    moveHandler(e.touches[0].clientX);
+}, { passive: false });
+
+// --- OYUN MANTIĞI ---
 function spawnItem() {
     if (!gameActive) return;
 
     const item = document.createElement('div');
     item.className = 'falling-item';
-    
-    // Mavi tonlarında karışık objeler: Kalpler, Kar Taneleri, Elmaslar
     const items = ['💙', '❄️', '💎', '🌊', '✨', '🧊'];
     item.innerHTML = items[Math.floor(Math.random() * items.length)];
     
-    const container = document.getElementById('game-container');
     item.style.left = Math.random() * (container.clientWidth - 40) + 'px';
     item.style.top = '-50px';
     container.appendChild(item);
@@ -59,76 +88,51 @@ function spawnItem() {
         pos += gameSpeed;
         item.style.top = pos + 'px';
 
-        const basket = document.getElementById('basket');
-        const basketX = parseInt(basket.style.left || (container.clientWidth/2 - 25));
-        const itemX = parseInt(item.style.left);
+        const basketRect = basket.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
 
-        // Yakalama Kontrolü
-        if (pos > 320 && pos < 370 && itemX > basketX - 35 && itemX < basketX + 45) {
+        // Daha hassas çarpışma testi (Kutu bazlı)
+        if (
+            itemRect.bottom >= basketRect.top &&
+            itemRect.top <= basketRect.bottom &&
+            itemRect.right >= basketRect.left &&
+            itemRect.left <= basketRect.right
+        ) {
             score += 10;
-            if (score % 100 === 0) gameSpeed += 0.5; // Her 100 puanda hızlan
+            if (score % 100 === 0) gameSpeed += 0.5;
             updateUI();
             item.remove();
             clearInterval(interval);
         }
 
         // Kaçırma Kontrolü
-        if (pos > 400) {
+        if (pos > container.clientHeight) {
             lives--;
             updateUI();
             item.remove();
             clearInterval(interval);
             
-            if (lives > 0) {
-                // Her kalp kaçtığında ekrana kısa bir mesaj çıkarabiliriz (isteğe bağlı)
-                // Şimdilik sadece oyun bitince büyük mesaj çıkacak şekilde ayarladım
-            } else {
-                showGameOver();
+            if (lives <= 0) {
+                gameOver();
             }
         }
     }, 20);
 
-    // Yeni obje yaratma hızı
-    setTimeout(spawnItem, Math.max(450, 1100 - (score * 1.5)));
+    // Yeni kalp gelme süresi
+    setTimeout(spawnItem, Math.max(400, 1100 - (score * 1.5)));
 }
 
-// Mobil ve Masaüstü Kontrolleri
-const container = document.getElementById('game-container');
-
-// Mouse Hareketi
-container.addEventListener('mousemove', (e) => {
-    moveHandler(e.clientX);
-});
-
-// Dokunmatik (Mobil) Hareketi
-container.addEventListener('touchmove', (e) => {
-    e.preventDefault(); // Sayfanın kaymasını engelle
-    moveHandler(e.touches[0].clientX);
-}, { passive: false });
-
-function moveHandler(clientX) {
-    if (!gameActive) return;
-    const rect = container.getBoundingClientRect();
-    const basket = document.getElementById('basket');
-    let x = clientX - rect.left - 25;
-
-    if (x < 0) x = 0;
-    if (x > rect.width - 50) x = rect.width - 50;
-    
-    basket.style.left = x + 'px';
-}
-
-function showGameOver() {
+function gameOver() {
     gameActive = false;
     const overlay = document.getElementById('game-over-overlay');
     const msgLabel = document.getElementById('game-message-overlay');
     const scoreLabel = document.getElementById('final-score');
 
     overlay.style.display = 'flex';
-    // Rastgele bir "kaçırma" sözü seç veya final sözünü göster
     msgLabel.innerText = finalMessage; 
-    scoreLabel.innerText = "Nisa'nın Topladığı Mavi Umutlar: " + score;
+    scoreLabel.innerText = "Nisa'nın Topladığı Puan: " + score;
     
-    document.getElementById('start-btn').style.display = 'inline-block';
-    document.getElementById('start-btn').innerText = "Nisa İçin Tekrar Başlat";
+    const startBtn = document.getElementById('start-btn');
+    startBtn.style.display = 'inline-block';
+    startBtn.innerText = "Yeniden Dene ❤️";
 }
